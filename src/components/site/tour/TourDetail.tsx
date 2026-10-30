@@ -167,7 +167,14 @@ export function TourDetail({ t }: { t: Tour }) {
               </ol>
             </div>
           </section>
-        )}
+        ) : t.status !== "completed" ? (
+          <section className="bg-secondary py-16 md:py-24">
+            <div className="mx-auto max-w-4xl px-5 md:px-8">
+              <h2 className={`reveal ${h2}`}>Itinerary</h2>
+              <p className="reveal mt-6 max-w-[65ch] text-muted-foreground md:text-lg">Detailed day-wise itinerary available on request.</p>
+            </div>
+          </section>
+        ) : null}
 
         {(!!t.inclusions?.length || !!t.exclusions?.length) && (
           <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">

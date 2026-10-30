@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCompletedTours, getFeaturedUpcomingTour, getTourBySlug, getUpcomingTours, isBookable, tourEnquiryText, type Tour } from "@/lib/tours";
+import { getCompletedTours, getFeaturedUpcomingTour, getTourBySlug, getUpcomingTours, isBookable, tourEnquiryText, tourWhatsappHref, type Tour } from "@/lib/tours";
 
 // Test fixture only — never production content.
 const fixture: Tour[] = [
