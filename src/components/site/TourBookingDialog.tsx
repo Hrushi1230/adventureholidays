@@ -1,8 +1,7 @@
 import { useRef } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { formatTourDateRange, inr, isBookable, type Tour } from "@/lib/tours";
-import { whatsappLink } from "@/lib/site";
+import { formatTourDateRange, inr, isBookable, tourWhatsappLink, type Tour } from "@/lib/tours";
 
 const field = "w-full border-0 border-b border-input bg-transparent px-0 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-accent focus:outline-none focus:ring-0";
 const label = "eyebrow text-[0.58rem] text-muted-foreground";
@@ -33,7 +32,7 @@ export function TourBookingDialog({ tour, className }: { tour: Tour; className?:
       "Please share the next booking steps.",
     ].join("\n");
 
-    window.open(whatsappLink(message), "_blank", "noopener");
+    window.open(tourWhatsappLink(tour, message), "_blank", "noopener");
     dialogRef.current?.close();
   }
 

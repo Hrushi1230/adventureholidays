@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCompletedTours, getFeaturedUpcomingTour, getTourBySlug, getUpcomingTours, isBookable, tourEnquiryText, type Tour } from "@/lib/tours";
+import { getCompletedTours, getFeaturedUpcomingTour, getTourBySlug, getUpcomingTours, isBookable, tourEnquiryText, tourWhatsappHref, type Tour } from "@/lib/tours";
 
 // Test fixture only — never production content.
 const fixture: Tour[] = [
@@ -10,14 +10,32 @@ const fixture: Tour[] = [
 ];
 
 describe("tour helpers", () => {
-  it("keeps Andaman visible but closes its bookings", () => {
+  it("keeps Andaman archived but out of Upcoming Tours", () => {
     const andaman = getTourBySlug("andaman-group-tour-november-2026");
     expect(andaman?.status).toBe("booking-closed");
     if (!andaman) throw new Error("Andaman departure missing");
     expect(isBookable(andaman)).toBe(false);
-    expect(getUpcomingTours()).toContain(andaman);
+    expect(getUpcomingTours()).not.toContain(andaman);
     expect(tourEnquiryText(andaman)).toContain("bookings for this departure are closed");
     expect(tourEnquiryText(andaman)).toContain("next available departure");
+  });
+  it("shows Gujarat, Manali and Kashmir as the upcoming cards in date order", () => {
+    expect(getUpcomingTours().map((t) => t.slug)).toEqual([
+      "gujarat-divine-tour-december-2026",
+      "manali-group-tour-january-2027",
+      "kashmir-group-tour-january-2027",
+    ]);
+  });
+  it("routes Manali and Kashmir enquiries to their own WhatsApp numbers", () => {
+    const manali = getTourBySlug("manali-group-tour-january-2027");
+    const kashmir = getTourBySlug("kashmir-group-tour-january-2027");
+    if (!manali || !kashmir) throw new Error("New departures missing");
+    expect(isBookable(manali)).toBe(true);
+    expect(isBookable(kashmir)).toBe(true);
+    expect(tourWhatsappHref(manali)).toContain("https://wa.me/916370899039");
+    expect(tourWhatsappHref(kashmir)).toContain("https://wa.me/916370387260");
+    expect(tourWhatsappHref(manali)).toContain(encodeURIComponent("Travel Date: 4 Jan 2027"));
+    expect(tourWhatsappHref(kashmir)).toContain(encodeURIComponent("Travel Date: 5 Jan 2027"));
   });
   it("sorts upcoming chronologically and excludes completed", () => {
     expect(getUpcomingTours(fixture).map((t) => t.slug)).toEqual(["early", "feat", "late"]);
