@@ -5,6 +5,8 @@
 import { whatsappLink } from "./site";
 import andamanCover from "@/assets/andaman-tour-cover.jpg";
 import gujaratCover from "@/assets/gujarat-divine-tour-2026.png.asset.json";
+import manaliCover from "@/assets/manali-tour-cover.jpg.asset.json";
+import kashmirCover from "@/assets/kashmir-tour-cover.jpg.asset.json";
 
 export type TourStatus = "booking-open" | "few-seats" | "booking-closed" | "sold-out" | "completed";
 export type TourCategory = "group-india" | "group-odisha";
@@ -41,6 +43,8 @@ export type Tour = {
   departureFrom?: string;
   status: TourStatus;
   featured?: boolean;
+  /** Keep the tour page and archive live but remove it from Upcoming Tours displays. */
+  hidden?: boolean;
   shortDescription?: string;
   description?: string;
   /** Leave unset until authentic destination media exists; UI falls back to the site hero. */
