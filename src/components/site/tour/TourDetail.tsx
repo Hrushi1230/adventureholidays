@@ -149,7 +149,7 @@ export function TourDetail({ t }: { t: Tour }) {
           </section>
         )}
 
-        {!!t.itinerary?.length && (
+        {!!t.itinerary?.length ? (
           <section className="bg-secondary py-16 md:py-24">
             <div className="mx-auto max-w-4xl px-5 md:px-8">
               <h2 className={`reveal ${h2}`}>{t.itinerary.length}-Day Itinerary</h2>
