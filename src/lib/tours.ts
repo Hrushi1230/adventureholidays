@@ -82,6 +82,8 @@ export const tours: Tour[] = [
     departureFrom: "Bhubaneswar",
     status: "booking-closed",
     featured: true,
+    // Removed from Upcoming Tours on request; itinerary page stays live as an archive.
+    hidden: true,
     shortDescription: "A 7-day group journey from Bhubaneswar through Port Blair, Havelock and Neil Island, covering Andaman's major beaches, islands and historic attractions.",
     coverImage: andamanCover,
     seoTitle: "Andaman Group Tour — 2–8 November 2026 | Adventure Holiday",
@@ -192,6 +194,46 @@ export const tours: Tour[] = [
     notes: ["Limited availability — enquire for current seat status"],
     bookingContact: { name: "Gujarat Tour Booking", phone: "63703 87260", phoneHref: "tel:+916370387260" },
   },
+  {
+    id: "manali-jan-2027",
+    slug: "manali-group-tour-january-2027",
+    title: "Manali Group Tour 2027",
+    destination: "Manali",
+    stateOrRegion: "Himachal Pradesh",
+    category: "group-india",
+    startDate: "2027-01-04",
+    departureFrom: "Bhubaneswar",
+    status: "booking-open",
+    shortDescription: "A group journey from Bhubaneswar to snowy Manali with 3rd AC train travel, hotel stay, meals and sightseeing vehicle.",
+    // Snowy Manali valley, Wikimedia Commons (CC BY 4.0).
+    coverImage: manaliCover.url,
+    seoTitle: "Manali Group Tour — 4 January 2027 | Adventure Holiday",
+    seoDescription: "Manali group tour from Bhubaneswar departing 4 January 2027 with 3rd AC train, hotel stay, breakfast and dinner, and sightseeing vehicle. Booking open, limited seats.",
+    pricing: { regularPrice: 25500 },
+    inclusions: ["3rd AC train tickets", "Hotel stay", "Breakfast and dinner", "Sightseeing vehicle"],
+    notes: ["Limited seats — enquire for current seat status", "Detailed day-wise itinerary available on request"],
+    bookingContact: { name: "Manali Tour Booking", phone: "63708 99039", phoneHref: "tel:+916370899039", whatsappNumber: "916370899039" },
+  },
+  {
+    id: "kashmir-jan-2027",
+    slug: "kashmir-group-tour-january-2027",
+    title: "Kashmir Group Tour 2027",
+    destination: "Kashmir",
+    stateOrRegion: "Jammu & Kashmir",
+    category: "group-india",
+    startDate: "2027-01-05",
+    departureFrom: "Bhubaneswar",
+    status: "booking-open",
+    shortDescription: "A group journey from Bhubaneswar to Srinagar and the Kashmir valley with 3rd AC train travel, hotel stay, meals and sightseeing vehicle.",
+    // Dal Lake, Srinagar, Wikimedia Commons (CC BY-SA 3.0).
+    coverImage: kashmirCover.url,
+    seoTitle: "Kashmir Group Tour — 5 January 2027 | Adventure Holiday",
+    seoDescription: "Kashmir group tour from Bhubaneswar departing 5 January 2027 with 3rd AC train, hotel stay, breakfast and dinner, and sightseeing vehicle. Booking open, limited seats.",
+    pricing: { regularPrice: 30500 },
+    inclusions: ["3rd AC train tickets", "Hotel stay", "Breakfast and dinner", "Sightseeing vehicle"],
+    notes: ["Limited seats — enquire for current seat status", "Detailed day-wise itinerary available on request"],
+    bookingContact: { name: "Kashmir Tour Booking", phone: "63703 87260", phoneHref: "tel:+916370387260", whatsappNumber: "916370387260" },
+  },
 ];
 
 export const statusLabel: Record<TourStatus, string> = {
@@ -245,9 +287,9 @@ const byStart = (a: Tour, b: Tour) => {
 
 export const isBookable = (t: Tour) => t.status === "booking-open" || t.status === "few-seats";
 
-// `status` is authoritative: a tour leaves "upcoming" only when marked completed.
+// `status` is authoritative: a tour leaves "upcoming" when marked completed or hidden.
 export function getUpcomingTours(list: Tour[] = tours) {
-  return list.filter((t) => t.status !== "completed").sort(byStart);
+  return list.filter((t) => t.status !== "completed" && !t.hidden).sort(byStart);
 }
 
 export function getFeaturedUpcomingTour(list: Tour[] = tours) {
@@ -292,7 +334,13 @@ export function tourEnquiryText(t: Tour) {
   ].join("\n");
 }
 
-export const tourWhatsappHref = (t: Tour) => whatsappLink(tourEnquiryText(t));
+/** WhatsApp link for a tour — routes to its confirmed booking contact when one is set. */
+export function tourWhatsappLink(t: Tour, text: string) {
+  const number = t.bookingContact?.whatsappNumber;
+  return number ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : whatsappLink(text);
+}
+
+export const tourWhatsappHref = (t: Tour) => tourWhatsappLink(t, tourEnquiryText(t));
 
 // Editorial reminder only — never shown to customers.
 if (import.meta.env.DEV) {
