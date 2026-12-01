@@ -20,6 +20,7 @@ export type TourItineraryDay = {
 };
 
 export type TourPricing = {
+  priceUnit?: "person" | "adult";
   regularPrice?: number;
   offerPrice?: number;
   offerLabel?: string;
@@ -215,24 +216,41 @@ export const tours: Tour[] = [
     bookingContact: { name: "Manali Tour Booking", phone: "63708 99039", phoneHref: "tel:+916370899039", whatsappNumber: "916370899039" },
   },
   {
-    id: "kashmir-jan-2027",
-    slug: "kashmir-group-tour-january-2027",
-    title: "Kashmir Group Tour 2027",
+    id: "kashmir-vaishno-devi-feb-2027",
+    slug: "kashmir-vaishno-devi-group-tour-february-2027",
+    title: "Kashmir & Vaishno Devi Group Tour",
     destination: "Kashmir",
     stateOrRegion: "Jammu & Kashmir",
     category: "group-india",
-    startDate: "2027-01-05",
+    startDate: "2027-02-05",
+    endDate: "2027-02-16",
+    duration: "12 Days / 11 Nights",
     departureFrom: "Bhubaneswar",
     status: "booking-open",
-    shortDescription: "A group journey from Bhubaneswar to Srinagar and the Kashmir valley with 3rd AC train travel, hotel stay, meals and sightseeing vehicle.",
+    shortDescription: "A 12-day group journey from Bhubaneswar combining Vaishno Devi darshan with Srinagar, Gulmarg, Sonmarg, Pahalgam, Aru Valley and Betaab Valley.",
+    description: "Experience the divine blessings of Mata Vaishno Devi and the breathtaking beauty of Kashmir with Adventure Holiday. Travel from Bhubaneswar via Delhi and Katra, then explore the Kashmir valley before returning via Jammu and Delhi.",
     // Dal Lake, Srinagar, Wikimedia Commons (CC BY-SA 3.0).
     coverImage: kashmirCover.url,
-    seoTitle: "Kashmir Group Tour — 5 January 2027 | Adventure Holiday",
-    seoDescription: "Kashmir group tour from Bhubaneswar departing 5 January 2027 with 3rd AC train, hotel stay, breakfast and dinner, and sightseeing vehicle. Booking open, limited seats.",
-    pricing: { regularPrice: 30500 },
-    inclusions: ["3rd AC train tickets", "Hotel stay", "Breakfast and dinner", "Sightseeing vehicle"],
-    notes: ["Limited seats — enquire for current seat status", "Detailed day-wise itinerary available on request"],
-    bookingContact: { name: "Kashmir Tour Booking", phone: "63703 87260", phoneHref: "tel:+916370387260", whatsappNumber: "916370387260" },
+    seoTitle: "Kashmir & Vaishno Devi Group Tour — 5–16 February 2027 | Adventure Holiday",
+    seoDescription: "12-day Kashmir and Vaishno Devi group tour from Bhubaneswar, 5–16 February 2027. ₹33,500 per adult, ₹17,500 booking amount. Contact Amiya Mishra for booking.",
+    pricing: { regularPrice: 33500, advanceAmount: 17500, priceUnit: "adult" },
+    route: ["Bhubaneswar", "Delhi", "Katra", "Srinagar", "Pahalgam", "Jammu", "Delhi", "Bhubaneswar"],
+    placesCovered: ["Delhi", "Katra", "Vaishno Devi", "Srinagar", "Gulmarg", "Sonmarg", "Pahalgam", "Aru Valley", "Betaab Valley"],
+    itinerary: [
+      { day: 1, title: "5 February — Bhubaneswar → Delhi", description: "Departure from Bhubaneswar to Delhi by Rajdhani Express.", nightStay: "Train" },
+      { day: 2, title: "6 February — Arrival in Delhi", description: "Arrival in Delhi and rest.", nightStay: "Delhi" },
+      { day: 3, title: "7 February — Delhi → Katra", description: "Travel to Katra by Vande Bharat, followed by a local market visit.", places: ["Katra Local Market"], nightStay: "Katra" },
+      { day: 4, title: "8 February — Vaishno Devi Darshan", description: "Darshan of Mata Vaishno Devi.", places: ["Vaishno Devi"], nightStay: "Katra" },
+      { day: 5, title: "9 February — Katra → Srinagar", description: "Travel from Katra to Srinagar.", nightStay: "Srinagar" },
+      { day: 6, title: "10 February — Gulmarg Day Tour", description: "Day tour to Gulmarg and return to Srinagar.", places: ["Gulmarg"], nightStay: "Srinagar" },
+      { day: 7, title: "11 February — Srinagar Local Sightseeing", description: "Local sightseeing in Srinagar.", places: ["Srinagar"], nightStay: "Srinagar" },
+      { day: 8, title: "12 February — Sonmarg Day Tour", description: "Day tour to Sonmarg and return to Srinagar.", places: ["Sonmarg"], nightStay: "Srinagar" },
+      { day: 9, title: "13 February — Srinagar → Pahalgam", description: "Travel to Pahalgam followed by local sightseeing.", places: ["Pahalgam"], nightStay: "Pahalgam" },
+      { day: 10, title: "14 February — Aru Valley, Betaab Valley → Jammu", description: "Visit Aru Valley and Betaab Valley, then travel from Pahalgam to Jammu for the overnight train at 1 AM.", places: ["Aru Valley", "Betaab Valley"], nightStay: "Train" },
+      { day: 11, title: "15 February — Delhi → Bhubaneswar", description: "Arrival in Delhi at 10 AM, rest, then Rajdhani departure at 5 PM.", nightStay: "Train" },
+      { day: 12, title: "16 February — Arrival in Bhubaneswar", description: "Arrival in Bhubaneswar at 5 PM." },
+    ],
+    bookingContact: { name: "Amiya Mishra", phone: "63708 99039", phoneHref: "tel:+916370899039", whatsappNumber: "916370899039" },
   },
 ];
 
@@ -325,7 +343,8 @@ export function tourEnquiryText(t: Tour) {
     `Tour: ${t.title}`,
     `Destination: ${t.destination}`,
     ...(date ? [`Travel Date: ${date}`] : []),
-    ...(offer ? [`${t.pricing?.offerPrice ? "Special " : ""}Package Price: ${inr(offer)} per person`] : []),
+    ...(offer ? [`${t.pricing?.offerPrice ? "Special " : ""}Package Price: ${inr(offer)} per ${t.pricing?.priceUnit ?? "person"}`] : []),
+    ...(t.pricing?.advanceAmount ? [`Booking Amount: ${inr(t.pricing.advanceAmount)}`] : []),
     "",
     "Name:",
     "Number of Travellers:",

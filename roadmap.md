@@ -18,3 +18,4 @@
 - [x] Close Andaman bookings and enlarge hero photos within unchanged card dimensions
 - [x] Verify tour status, card sizes, navigation and remaining booking flow
 - [x] Add the top private custom-plan action and preferred days/nights to its WhatsApp enquiry; preserve explore cards and verify the form.
+- [x] Update Kashmir to the February Kashmir & Vaishno Devi departure; verify its itinerary, prices, booking contact and completed-tour exclusion.

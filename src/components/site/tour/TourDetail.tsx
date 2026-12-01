@@ -40,7 +40,8 @@ export function TourDetail({ t }: { t: Tour }) {
   const dates = formatTourDateRange(t);
   const p = t.pricing;
   const mainPrice = p?.offerPrice ?? p?.regularPrice;
-  const price = mainPrice ? `${inr(mainPrice)} / person` : formatPrice(t.price);
+  const priceUnit = p?.priceUnit ?? "person";
+  const price = mainPrice ? `${inr(mainPrice)} / ${priceUnit}` : formatPrice(t.price);
   const overview = t.description ?? t.shortDescription;
   const facts = [
     ["Date", dates],
@@ -99,26 +100,26 @@ export function TourDetail({ t }: { t: Tour }) {
                   {p.offerPrice && (
                     <div>
                       <dt className="eyebrow text-[0.62rem] text-accent">Special Price</dt>
-                      <dd className="display mt-1 text-4xl text-primary md:text-5xl">{inr(p.offerPrice)}<span className="ml-1 text-base text-muted-foreground">/ person</span></dd>
+                      <dd className="display mt-1 text-4xl text-primary md:text-5xl">{inr(p.offerPrice)}<span className="ml-1 text-base text-muted-foreground">/ {priceUnit}</span></dd>
                       {p.offerLabel && <dd className="mt-1 text-sm text-muted-foreground">{p.offerLabel}</dd>}
                     </div>
                   )}
                   {p.regularPrice && !p.offerPrice && (
                     <div>
                       <dt className="eyebrow text-[0.62rem] text-accent">Package Price</dt>
-                      <dd className="display mt-1 text-4xl text-primary md:text-5xl">{inr(p.regularPrice)}<span className="ml-1 text-base text-muted-foreground">/ person</span></dd>
+                      <dd className="display mt-1 text-4xl text-primary md:text-5xl">{inr(p.regularPrice)}<span className="ml-1 text-base text-muted-foreground">/ {priceUnit}</span></dd>
                     </div>
                   )}
                   {p.regularPrice && p.offerPrice && (
                     <div>
                       <dt className="eyebrow text-[0.6rem] text-muted-foreground">Regular Price</dt>
-                      <dd className="mt-1 text-lg text-muted-foreground line-through">{inr(p.regularPrice)} / person</dd>
+                      <dd className="mt-1 text-lg text-muted-foreground line-through">{inr(p.regularPrice)} / {priceUnit}</dd>
                     </div>
                   )}
                   {p.advanceAmount && (
                     <div className="border-t border-border pt-5">
                       <dt className="eyebrow text-[0.6rem] text-muted-foreground">Advance Booking</dt>
-                      <dd className="mt-1 text-xl font-semibold text-primary">{inr(p.advanceAmount)} / person</dd>
+                      <dd className="mt-1 text-xl font-semibold text-primary">{inr(p.advanceAmount)} / {priceUnit}</dd>
                     </div>
                   )}
                 </dl>

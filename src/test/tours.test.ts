@@ -23,19 +23,60 @@ describe("tour helpers", () => {
     expect(getUpcomingTours().map((t) => t.slug)).toEqual([
       "gujarat-divine-tour-december-2026",
       "manali-group-tour-january-2027",
-      "kashmir-group-tour-january-2027",
+      "kashmir-vaishno-devi-group-tour-february-2027",
     ]);
   });
   it("routes Manali and Kashmir enquiries to their own WhatsApp numbers", () => {
     const manali = getTourBySlug("manali-group-tour-january-2027");
-    const kashmir = getTourBySlug("kashmir-group-tour-january-2027");
+    const kashmir = getTourBySlug("kashmir-vaishno-devi-group-tour-february-2027");
     if (!manali || !kashmir) throw new Error("New departures missing");
     expect(isBookable(manali)).toBe(true);
     expect(isBookable(kashmir)).toBe(true);
     expect(tourWhatsappHref(manali)).toContain("https://wa.me/916370899039");
-    expect(tourWhatsappHref(kashmir)).toContain("https://wa.me/916370387260");
+    expect(tourWhatsappHref(kashmir)).toContain("https://wa.me/916370899039");
     expect(tourWhatsappHref(manali)).toContain(encodeURIComponent("Travel Date: 4 Jan 2027"));
-    expect(tourWhatsappHref(kashmir)).toContain(encodeURIComponent("Travel Date: 5 Jan 2027"));
+    expect(tourWhatsappHref(kashmir)).toContain(encodeURIComponent("Travel Date: 5 Feb 2027 – 16 Feb 2027"));
+  });
+  it("uses the February Kashmir departure dates and duration", () => {
+    const tour = getTourBySlug("kashmir-vaishno-devi-group-tour-february-2027");
+    expect(tour?.startDate).toBe("2027-02-05");
+    expect(tour?.endDate).toBe("2027-02-16");
+    expect(tour?.duration).toBe("12 Days / 11 Nights");
+    expect(tour?.departureFrom).toBe("Bhubaneswar");
+    expect(getTourBySlug("kashmir-group-tour-january-2027")).toBeUndefined();
+  });
+  it("charges ₹33,500 per adult for Kashmir", () => {
+    const tour = getTourBySlug("kashmir-vaishno-devi-group-tour-february-2027");
+    expect(tour?.pricing?.regularPrice).toBe(33500);
+    expect(tour?.pricing?.priceUnit).toBe("adult");
+  });
+  it("sets Kashmir booking amount to ₹17,500", () => {
+    const tour = getTourBySlug("kashmir-vaishno-devi-group-tour-february-2027");
+    expect(tour?.pricing?.advanceAmount).toBe(17500);
+    if (!tour) throw new Error("Kashmir departure missing");
+    expect(tourEnquiryText(tour)).toContain("Booking Amount: ₹17,500");
+  });
+  it("uses Amiya Mishra's confirmed Kashmir booking contact", () => {
+    const tour = getTourBySlug("kashmir-vaishno-devi-group-tour-february-2027");
+    expect(tour?.bookingContact).toEqual({ name: "Amiya Mishra", phone: "63708 99039", phoneHref: "tel:+916370899039", whatsappNumber: "916370899039" });
+  });
+  it("preserves all 12 itinerary days and 11 supplied night stays", () => {
+    const tour = getTourBySlug("kashmir-vaishno-devi-group-tour-february-2027");
+    expect(tour?.itinerary?.map((day) => day.day)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(tour?.itinerary?.map((day) => day.nightStay)).toEqual(["Train", "Delhi", "Katra", "Katra", "Srinagar", "Srinagar", "Srinagar", "Srinagar", "Pahalgam", "Train", "Train", undefined]);
+    expect(tour?.itinerary?.[0]?.description).toContain("Rajdhani Express");
+    expect(tour?.itinerary?.[2]?.description).toContain("Vande Bharat");
+    expect(tour?.itinerary?.[9]?.description).toContain("1 AM");
+    expect(tour?.itinerary?.[10]?.description).toContain("10 AM");
+    expect(tour?.itinerary?.[10]?.description).toContain("5 PM");
+    expect(tour?.itinerary?.[11]?.description).toContain("5 PM");
+    expect(tour?.placesCovered).toEqual(["Delhi", "Katra", "Vaishno Devi", "Srinagar", "Gulmarg", "Sonmarg", "Pahalgam", "Aru Valley", "Betaab Valley"]);
+  });
+  it("removes every completed departure from upcoming cards", () => {
+    const completed = fixture.filter((tour) => tour.status === "completed");
+    expect(completed).toHaveLength(1);
+    expect(getUpcomingTours(completed)).toEqual([]);
+    expect(getCompletedTours(completed)).toEqual(completed);
   });
   it("sorts upcoming chronologically and excludes completed", () => {
     expect(getUpcomingTours(fixture).map((t) => t.slug)).toEqual(["early", "feat", "late"]);

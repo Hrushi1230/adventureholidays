@@ -63,4 +63,13 @@
   .booking-hero-bottom > a:first-child { width: 100%; }
 }
 @media (max-width: 374px) { .booking-hero-heading { font-size: 30px; } }
+.hero-tour-card-long-title .hero-tour-title { flex-shrink: 0; font-size: 18px; line-height: 20px; }
+.hero-tour-card-long-title .hero-tour-facts { font-size: 11px; line-height: 14px; }
+.hero-tour-card-long-title .hero-tour-price strong { font-size: 23px; line-height: 26px; }
+.hero-tour-card-long-title .hero-tour-actions > a,
+.hero-tour-card-long-title .hero-tour-actions > button { height: 36px; }
+@media (max-width: 767px) {
+  .hero-tour-card-long-title .hero-tour-actions > a,
+  .hero-tour-card-long-title .hero-tour-actions > button { height: 40px; }
+}
 @media (prefers-reduced-motion: reduce) { .hero-tour-card, .hero-tour-image img { transition: none; } }

@@ -36,7 +36,7 @@ export function HeroTourCollection() {
               const amount = tour.pricing?.offerPrice ?? tour.pricing?.regularPrice;
               const price = amount !== undefined ? inr(amount) : formatPrice(tour.price);
               const dates = formatTourDateRange(tour);
-              return <article key={tour.id} className="hero-tour-card">
+              return <article key={tour.id} className={`hero-tour-card${tour.title.length > 30 ? " hero-tour-card-long-title" : ""}`}>
                 <div className="hero-tour-image">
                   {tour.coverImage ? <img src={tour.coverImage} alt={`${tour.title} — ${tour.destination}`} loading="eager" /> : <div className="hero-tour-image-placeholder"><Mountain size={36} aria-hidden /></div>}
                   <span className="hero-tour-status">{statusLabel[tour.status]}</span>
@@ -48,7 +48,7 @@ export function HeroTourCollection() {
                     {tour.duration && <span><Clock3 aria-hidden />{tour.duration}</span>}
                     {tour.departureFrom && <span><MapPin aria-hidden />From {tour.departureFrom}</span>}
                   </div>
-                  <div className="hero-tour-price">{price ? <><strong>{price}</strong><small>/ person</small></> : <small>Enquire for pricing</small>}</div>
+                  <div className="hero-tour-price">{price ? <><strong>{price}</strong><small>/ {tour.pricing?.priceUnit ?? "person"}</small></> : <small>Enquire for pricing</small>}</div>
                   <div className="hero-tour-actions">
                     <Button asChild variant="outline" className="border-primary bg-card text-primary hover:bg-primary hover:text-primary-foreground"><Link to="/tours/$slug" params={{ slug: tour.slug }}>View Itinerary <ArrowRight aria-hidden /></Link></Button>
                     {isBookable(tour) && <TourBookingDialog tour={tour} className="bg-accent text-accent-foreground hover:bg-accent/90" />}
