@@ -19,11 +19,11 @@ describe("tour helpers", () => {
     expect(tourEnquiryText(andaman)).toContain("bookings for this departure are closed");
     expect(tourEnquiryText(andaman)).toContain("next available departure");
   });
-  it("shows Gujarat, Manali and Kashmir as the upcoming cards in date order", () => {
+  it("shows Kashmir first, then Gujarat and Manali in date order", () => {
     expect(getUpcomingTours().map((t) => t.slug)).toEqual([
+      "kashmir-vaishno-devi-group-tour-february-2027",
       "gujarat-divine-tour-december-2026",
       "manali-group-tour-january-2027",
-      "kashmir-vaishno-devi-group-tour-february-2027",
     ]);
   });
   it("routes Manali and Kashmir enquiries to their own WhatsApp numbers", () => {

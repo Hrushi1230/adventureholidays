@@ -229,6 +229,7 @@ export const tours: Tour[] = [
     duration: "12 Days / 11 Nights",
     departureFrom: "Bhubaneswar",
     status: "booking-open",
+    pinnedFirst: true,
     shortDescription: "A 12-day group journey from Bhubaneswar combining Vaishno Devi darshan with Srinagar, Gulmarg, Sonmarg, Pahalgam, Aru Valley and Betaab Valley.",
     description: "Experience the divine blessings of Mata Vaishno Devi and the breathtaking beauty of Kashmir with Adventure Holiday. Travel from Bhubaneswar via Delhi and Katra, then explore the Kashmir valley before returning via Jammu and Delhi.",
     // Dal Lake, Srinagar, Wikimedia Commons (CC BY-SA 3.0).
