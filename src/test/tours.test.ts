@@ -82,6 +82,10 @@ describe("tour helpers", () => {
     expect(getUpcomingTours(fixture).map((t) => t.slug)).toEqual(["early", "feat", "late"]);
     expect(getCompletedTours(fixture).map((t) => t.slug)).toEqual(["done"]);
   });
+  it("puts the pinned departure in the first card position", () => {
+    const pinned = fixture.map((t) => (t.slug === "late" ? { ...t, pinnedFirst: true } : t));
+    expect(getUpcomingTours(pinned).map((t) => t.slug)).toEqual(["late", "early", "feat"]);
+  });
   it("prefers featured, else nearest", () => {
     expect(getFeaturedUpcomingTour(fixture)?.slug).toBe("feat");
     expect(getFeaturedUpcomingTour(fixture.filter((t) => !t.featured))?.slug).toBe("early");

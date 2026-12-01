@@ -46,6 +46,8 @@ export type Tour = {
   featured?: boolean;
   /** Keep the tour page and archive live but remove it from Upcoming Tours displays. */
   hidden?: boolean;
+  /** Show this departure in the first Upcoming Tours card position. */
+  pinnedFirst?: boolean;
   shortDescription?: string;
   description?: string;
   /** Leave unset until authentic destination media exists; UI falls back to the site hero. */
@@ -303,11 +305,16 @@ const byStart = (a: Tour, b: Tour) => {
   return parseISO(a.startDate).getTime() - parseISO(b.startDate).getTime();
 };
 
+const byPinThenStart = (a: Tour, b: Tour) => {
+  if (!!a.pinnedFirst !== !!b.pinnedFirst) return a.pinnedFirst ? -1 : 1;
+  return byStart(a, b);
+};
+
 export const isBookable = (t: Tour) => t.status === "booking-open" || t.status === "few-seats";
 
 // `status` is authoritative: a tour leaves "upcoming" when marked completed or hidden.
 export function getUpcomingTours(list: Tour[] = tours) {
-  return list.filter((t) => t.status !== "completed" && !t.hidden).sort(byStart);
+  return list.filter((t) => t.status !== "completed" && !t.hidden).sort(byPinThenStart);
 }
 
 export function getFeaturedUpcomingTour(list: Tour[] = tours) {
